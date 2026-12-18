@@ -37,9 +37,9 @@ Four level files are loaded:
 - HSK 3: 500 new entries (1,000 cumulative)
 - HSK 4: 1,000 new entries (2,000 cumulative)
 
-The full online data includes simplified/traditional forms, pinyin, tone patterns, parts of speech, English definitions, example sentences, example pinyin, and English example translations. The page also includes a small offline starter set of HSK words (HSK 1–4) so the Chinese dictionary is not empty if GitHub Raw cannot be reached.
+The online HSK list supplies simplified/traditional forms, pinyin, tone patterns, source parts of speech, and example sentences. Russian meanings are matched by simplified/traditional Chinese characters from the HSK Chinese–Uzbek–Russian dataset by Zitou (CC BY 4.0). If a word is absent from that Russian dataset, the interface marks the translation as missing instead of showing an English definition as Russian. The page also includes a small offline starter set of HSK words (HSK 1–4) with Russian meanings.
 
-Source: **Yujay, hsk3-vocabulary**, data version 2026.11.7, derived from the 2025 HSK examination syllabus. Data licence: **CC BY 4.0**. Attribution: “HSK 3.0 word data: hsk3-vocabulary by Yujay (hanzidrill.com/open-data), CC BY 4.0.” The dataset is not affiliated with CLEC/CTI.
+Source: **Yujay, hsk3-vocabulary**, data version 2026.11.7, derived from the 2025 HSK examination syllabus. Data licence: **CC BY 4.0**. Attribution: “HSK 3.0 word data: hsk3-vocabulary by Yujay (hanzidrill.com/open-data), CC BY 4.0.” Russian meanings: **Zitou, HSK Chinese–Uzbek–Russian Vocabulary**, CC BY 4.0; attribution: “Russian meanings from Zitou (zitou.app), CC BY 4.0.” Both datasets are unofficial and not affiliated with CLEC/CTI.
 
 ### English — CEFR A1–B2
 
@@ -120,3 +120,8 @@ The Chinese dictionary includes an embedded starter list for offline preview and
 ## Игровая система HSK
 
 Игровой маршрут полностью подписан на русском языке. В каждом HSK — 50 последовательных уровней. Первый уровень начинается с простого выбора перевода знакомых слов; затем набор слов и варианты ответов постепенно расширяются. Уровни 11–20 проверяют чтение и пиньинь, 21–30 — распознавание на слух, 31–40 — перевод предложений, 41–50 — понимание слов в контексте. На каждом уровне 5 заданий; для прохождения нужно не менее 4 правильных ответов. За результат начисляются звёзды, прогресс хранится в браузере.
+
+
+## Русский перевод и части речи
+
+Для китайского словаря подключён отдельный HSK-словарь с русскими значениями (Zitou, CC BY 4.0). Сопоставление выполняется по упрощённому и традиционному написанию. Части речи берутся из исходной разметки HSK и нормализуются в русские категории: существительные, глаголы, прилагательные, наречия, местоимения, числительные, счётные слова, предлоги, союзы, частицы и междометия. Несколько категорий показываются вместе, если слово действительно используется в разных ролях. Члены предложения не смешиваются с частями речи.
