@@ -110,6 +110,8 @@ Open `http://localhost:10000`.
 The Chinese dictionary includes an embedded starter list for offline preview and learning. When the learner opens the HSK dictionary with internet access, the site loads the full level datasets from the public GitHub Raw files listed above. The embedded list is a fallback, not a replacement for the complete 2,000-word HSK 1–4 dataset.
 
 
-## HSK placement tests
+## Игровое прохождение HSK
 
-Each HSK 1–4 level includes a 50-question test. Difficulty increases by level: HSK 1 focuses on basic word recognition; HSK 2 adds pinyin and tone recognition; HSK 3 adds sentence context; HSK 4 emphasizes vocabulary in sentence context. Tests include cumulative vocabulary from earlier levels and show a score after question 50. The available question pool depends on the loaded HSK vocabulary dataset; the app will not start a 50-question test if it cannot build all 50 questions.
+В китайском разделе добавлена игровая карта: HSK 1–4, по 50 последовательных уровней в каждом (всего 200). Каждый уровень содержит 5 заданий; для прохождения нужно ответить правильно минимум на 4. За результат начисляется от 1 до 3 звёзд, прогресс и разблокированные уровни сохраняются в localStorage этого браузера. Следующий уровень открывается после предыдущего, а следующий HSK — после прохождения всех 50 уровней предыдущего.
+
+Сложность растёт по мере продвижения: уровни 1–10 — узнавание значений, 11–20 — пиньинь, 21–30 — аудирование с озвучиванием браузером, 31–40 — перевод фраз, 41–50 — работа со словами в контексте предложений. Словарные вопросы используют доступные записи выбранного HSK; объём слов зависит от загруженного словаря и офлайн-набора.
