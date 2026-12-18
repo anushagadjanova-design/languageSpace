@@ -80,12 +80,13 @@ This is generated speech from the learner's device, not pre-recorded studio audi
 - Word and example pronunciation buttons.
 - Browser-local favourites, learned words, chosen language, and guest profile.
 - Teacher cards: Anush (Chinese) and Sarvinoz (English).
-- Grammar page includes an introduction to sentence structure and sentence roles.
+- Chinese grammar page includes Russian explanations of the four lexical tones, the neutral tone, tone changes in connected speech, and playable examples using the device's Chinese speech voice.
+- Russian meanings and Russian example translations are used for the embedded HSK starter words; when an online HSK entry has no Russian counterpart, the source's English meaning is shown with a clear note.
 
 ## Important limitations
 
 - No user accounts or cloud synchronisation yet. Progress is stored only in the current browser using localStorage.
-- The HSK dataset's definitions and example translations are in English, not Russian.
+- The upstream HSK dataset provides English definitions and example translations. The embedded starter vocabulary has Russian meanings and example translations; other online words may still show English until Russian translations are added.
 - English CEFR definitions and level tags are not guaranteed error-free; the source dataset explicitly warns about gaps.
 - TTS availability and voice quality vary by device.
 - The site loads the large dictionaries from GitHub Raw; learners need an internet connection when first loading the dictionaries. If GitHub raw access fails, the page shows an error and a retry option.
