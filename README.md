@@ -1,122 +1,53 @@
-# Language Space
+# Language Space — compact GitHub package
 
-Премиальная адаптивная платформа для изучения китайского и английского языков.
+This compact edition keeps the frontend in one file so it is easier to upload using GitHub's web interface.
 
-**Текущий стек:** React · TypeScript · Vite · Node.js · Render · GitHub.
+## Files
 
-На этом этапе проект работает в гостевом режиме и не использует Supabase, PostgreSQL или другие внешние базы данных. Выбранный язык и избранные слова сохраняются локально в браузере. Регистрация, аккаунты и синхронизация между устройствами будут добавлены позже.
+- `index.html` — complete responsive frontend (HTML, CSS and JavaScript in one file).
+- `package.json` — project metadata and start command.
+- `server.js` — small Node.js server for Render Web Service.
+- `README.md` — these instructions.
 
-## Что входит в текущую основу
+No Supabase, PostgreSQL, Netlify, build step, or third-party npm packages are required at this stage.
 
-- Первый экран с выбором китайского или английского языка.
-- Запоминание выбранного языка в браузере.
-- Адаптивная тёмная дизайн-система Dark Premium.
-- Основная навигация и мобильное меню.
-- Гостевой обзорный кабинет.
-- Раздельные страницы словаря и грамматики для выбранного языка.
-- Поиск и фильтры по демонстрационным словам.
-- Локальное добавление демонстрационных слов в избранное.
-- Демонстрационные карточки слов с переворотом и озвучиванием.
-- Аудиопримеры через Speech Synthesis браузера, если подходящий голос доступен на устройстве.
-- Преподаватели: Ануш (китайский) и Сарвиноз (английский).
-- Страницы прогресса и локального профиля.
-- Node.js-сервер для раздачи production-сборки и поддержки React Router.
+## Upload to GitHub
 
-**Важно:** словарь содержит демонстрационные записи для проверки интерфейса. Это не полный список HSK 3.0 и не полный словарь CEFR. Полные проверенные учебные данные будут добавлены отдельным этапом.
+1. Open your `languageSpace` repository.
+2. Choose **Add file → Upload files**.
+3. Upload these four files directly into the repository root. Do not create another nested folder.
+4. Commit the changes to the `main` branch.
 
-## Локальный запуск
-
-Требуется Node.js 22.12 или новее.
-
-```bash
-npm install
-npm run dev
-```
-
-Открой адрес, который покажет Vite (обычно `http://localhost:5173`).
-
-Проверка production-сборки и сервера:
-
-```bash
-npm run build
-npm start
-```
-
-Открой `http://localhost:10000`.
-
-## Загрузка в GitHub
-
-1. Создай пустой репозиторий `language-space` на GitHub.
-2. Загрузи в репозиторий содержимое этой папки, включая `package-lock.json`, `server.mjs` и `render.yaml`.
-3. Убедись, что `package.json` находится в корне репозитория.
-
-Либо выполни команды из папки проекта:
-
-```bash
-git init
-git add .
-git commit -m "Initial Language Space guest version"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/language-space.git
-git push -u origin main
-```
-
-Замени `YOUR_USERNAME` на свой GitHub username.
-
-## Публикация на Render
-
-Проект настроен как **Render Web Service**.
-
-1. Открой Render Dashboard → **New** → **Web Service**.
-2. Подключи GitHub и выбери репозиторий `language-space`.
-3. Выставь:
-   - Name: `language-space`
-   - Branch: `main`
-   - Runtime: `Node`
-   - Build Command: `npm install && npm run build`
-   - Start Command: `npm start`
-   - Instance Type: Free (для первого запуска)
-4. Создай Web Service.
-
-В корне проекта находится `render.yaml` с теми же параметрами. Сервер слушает порт `PORT`, который назначает Render, и раздаёт файлы из `dist`. Все неизвестные маршруты без расширения перенаправляются на `index.html`, поэтому прямое открытие страниц React Router работает.
-
-## Хранение данных на текущем этапе
-
-Сейчас используются браузерные `localStorage`-ключи для выбранного языка и избранных слов. Это означает:
-
-- данные доступны только в конкретном браузере и на конкретном устройстве;
-- очистка данных браузера может удалить эти настройки;
-- прогресс не синхронизируется между устройствами;
-- гостевое хранение не является системой аккаунтов или защищённым облачным хранилищем.
-
-Позже можно добавить базу данных Render PostgreSQL и серверные API-роуты, не меняя выбранный способ хостинга (GitHub + Render).
-
-## Структура проекта
+The root of the repository must look like this:
 
 ```text
-src/
-  components/     переиспользуемые компоненты интерфейса
-  context/        состояние приложения
-  data/           демонстрационные данные
-  lib/             вспомогательные функции
-  pages/           страницы платформы
-  types/           общие TypeScript-типы
-  App.tsx          маршруты
-  main.tsx         точка входа
-  index.css        дизайн-система и адаптивные стили
-public/             статические ресурсы
-server.mjs          Node.js production server
-render.yaml         Render Web Service configuration
+index.html
+package.json
+server.js
+README.md
 ```
 
-## Следующие этапы
+## Render settings
 
-1. Наполнить словарь проверенными данными HSK 3.0 уровней 1–4.
-2. Подготовить английский словарь A1–B2 с источниками и лицензией на использование.
-3. Создать полноценные уроки грамматики китайского и английского.
-4. Реализовать проверяемые упражнения, результаты занятий и интервальное повторение.
-5. Добавить базу данных и регистрацию на Render, когда будет принято решение о хранении аккаунтов.
+Use **New → Web Service**, connect the GitHub repository, and set:
 
-## Лицензирование учебных данных
+- Runtime: `Node`
+- Branch: `main`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Instance: Free for the first test, if available in your account
 
-Перед импортом внешних словарей и аудио проверь условия лицензии и разрешение на распространение. Не копируй закрытые списки или аудио в публичный проект без разрешения.
+Render supplies the `PORT` environment variable automatically. Do not add a fixed PORT variable.
+
+## Current functionality and data
+
+- Responsive dark-premium interface.
+- Chinese and English areas are separate.
+- Initial language selection and language switching.
+- Demo dashboard, word dictionary, word search and part-of-speech filters.
+- Browser speech playback when a suitable voice is available.
+- Basic grammar topic cards and short quiz activities.
+- Teacher profiles: Anush (Chinese) and Sarvinoz (English).
+- Favorites, chosen language and a small amount of learning state are stored in the current browser using localStorage.
+
+This is a functional frontend prototype. It does not yet provide real user accounts, cloud sync, a complete verified HSK 3.0 vocabulary corpus, or the full CEFR A1–B2 word list. Those require later content and database work. Browser-local data does not move between devices and may be lost when browser storage is cleared.
