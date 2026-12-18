@@ -1,9 +1,0 @@
-services:
-  - type: web
-    name: language-space
-    runtime: node
-    plan: free
-    buildCommand: npm install && npm run build
-    startCommand: npm start
-    healthCheckPath: /
-    autoDeploy: true
