@@ -71,6 +71,10 @@ The site uses the browser's built-in Web Speech API (`SpeechSynthesis`) for on-d
 
 This is generated speech from the learner's device, not pre-recorded studio audio. Available voice, accent, and quality depend on the browser and installed operating-system language packs. HSK dataset audio fields in the current release are empty; separately licensed audio assets are not redistributed.
 
+## Chinese practice and tone training
+
+The Chinese practice area includes two interactive tracks: a 10-item tone-identification drill (four lexical tones plus neutral-tone examples) and a 12-item HSK vocabulary/grammar quiz. Each answer gives Russian-language feedback and an explanation. The tone guide explains pitch movement, the practical low realization of the third tone, and common tone changes for 你好, 不, and 一. Listening examples include tone contrasts and common tone-change phrases. Browser speech synthesis is used for playback; it is a listening aid, not an automatic pronunciation assessment.
+
 ## Other functionality
 
 - Separate Chinese and English learning areas; switching language resets search and filters.
