@@ -108,3 +108,8 @@ Open `http://localhost:10000`.
 ## HSK offline starter vocabulary
 
 The Chinese dictionary includes an embedded starter list for offline preview and learning. When the learner opens the HSK dictionary with internet access, the site loads the full level datasets from the public GitHub Raw files listed above. The embedded list is a fallback, not a replacement for the complete 2,000-word HSK 1–4 dataset.
+
+
+## HSK placement tests
+
+Each HSK 1–4 level includes a 50-question test. Difficulty increases by level: HSK 1 focuses on basic word recognition; HSK 2 adds pinyin and tone recognition; HSK 3 adds sentence context; HSK 4 emphasizes vocabulary in sentence context. Tests include cumulative vocabulary from earlier levels and show a score after question 50. The available question pool depends on the loaded HSK vocabulary dataset; the app will not start a 50-question test if it cannot build all 50 questions.
