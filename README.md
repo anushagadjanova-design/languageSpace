@@ -1,24 +1,8 @@
-# Language Space — compact GitHub package
+# Language Space — compact GitHub + Render edition
 
-This compact edition keeps the frontend in one file so it is easier to upload using GitHub's web interface.
+Language Space is a responsive Chinese and English learning website. The project currently uses only **GitHub + Render** for source control and hosting. It does not require Supabase, PostgreSQL, Netlify, or a separate API server.
 
-## Files
-
-- `index.html` — complete responsive frontend (HTML, CSS and JavaScript in one file).
-- `package.json` — project metadata and start command.
-- `server.js` — small Node.js server for Render Web Service.
-- `README.md` — these instructions.
-
-No Supabase, PostgreSQL, Netlify, build step, or third-party npm packages are required at this stage.
-
-## Upload to GitHub
-
-1. Open your `languageSpace` repository.
-2. Choose **Add file → Upload files**.
-3. Upload these four files directly into the repository root. Do not create another nested folder.
-4. Commit the changes to the `main` branch.
-
-The root of the repository must look like this:
+## Files to upload
 
 ```text
 index.html
@@ -27,27 +11,95 @@ server.js
 README.md
 ```
 
+Upload the four files directly to the root of the GitHub repository. Keep `package.json` at the root.
+
 ## Render settings
 
-Use **New → Web Service**, connect the GitHub repository, and set:
+Create a **Web Service** connected to the GitHub repository:
 
-- Runtime: `Node`
-- Branch: `main`
+- Runtime: Node
 - Build Command: `npm install`
 - Start Command: `npm start`
-- Instance: Free for the first test, if available in your account
+- Instance: Free is acceptable for an initial test
 
-Render supplies the `PORT` environment variable automatically. Do not add a fixed PORT variable.
+Render provides `PORT` automatically. Do not set a hard-coded port.
 
-## Current functionality and data
+## Vocabulary loaded on demand
 
-- Responsive dark-premium interface.
-- Chinese and English areas are separate.
-- Initial language selection and language switching.
-- Demo dashboard, word dictionary, word search and part-of-speech filters.
-- Browser speech playback when a suitable voice is available.
-- Basic grammar topic cards and short quiz activities.
-- Teacher profiles: Anush (Chinese) and Sarvinoz (English).
-- Favorites, chosen language and a small amount of learning state are stored in the current browser using localStorage.
+The large dictionaries are fetched from public raw JSON files hosted on GitHub when a learner opens the relevant dictionary. They are not bundled into the small HTML file, so initial page load stays light. The browser cache can reuse downloaded files.
 
-This is a functional frontend prototype. It does not yet provide real user accounts, cloud sync, a complete verified HSK 3.0 vocabulary corpus, or the full CEFR A1–B2 word list. Those require later content and database work. Browser-local data does not move between devices and may be lost when browser storage is cleared.
+### Chinese — HSK 3.0 (2025 syllabus)
+
+Four level files are loaded:
+
+- HSK 1: 300 new entries
+- HSK 2: 200 new entries (500 cumulative)
+- HSK 3: 500 new entries (1,000 cumulative)
+- HSK 4: 1,000 new entries (2,000 cumulative)
+
+The full online data includes simplified/traditional forms, pinyin, tone patterns, parts of speech, English definitions, example sentences, example pinyin, and English example translations. The page also includes a small offline starter set of HSK words (HSK 1–4) so the Chinese dictionary is not empty if GitHub Raw cannot be reached.
+
+Source: **Yujay, hsk3-vocabulary**, data version 2026.11.7, derived from the 2025 HSK examination syllabus. Data licence: **CC BY 4.0**. Attribution: “HSK 3.0 word data: hsk3-vocabulary by Yujay (hanzidrill.com/open-data), CC BY 4.0.” The dataset is not affiliated with CLEC/CTI.
+
+### English — CEFR A1–B2
+
+The current English collection contains 3,679 level-tagged records (3,677 distinct headwords across the source records):
+
+- A1: 898 records
+- A2: 793 records
+- B1: 691 records
+- B2: 1,297 records
+
+Each entry supplies a CEFR label, part of speech, and IPA transcription. The dataset is unofficial and community-made; it may include incorrect level labels, missing definitions, or other errors. Its repository states that it is free for personal and educational projects. Review its terms before using this data in a commercial product.
+
+Source: **Talha Kasikci, cefr-vocabulary-dataset**. The Russian translation lookup is supplemented from **shamilfrontend/english-russian-dictionary**; its README attributes text to Wiktionary under CC BY-SA 3.0 and notes that some translations/transcriptions can be incomplete or need editorial review. About 3,225 distinct English headwords in the CEFR set match an entry in that translation list. Words without a matched Russian translation show an available English definition, or a note that a translation is missing.
+
+The English list is a broad A1–B2 learning corpus, not a claim to contain every word in the English language.
+
+## Parts of speech and sentence roles
+
+Dictionary filters classify words by part of speech: nouns, verbs, adjectives, adverbs, pronouns, prepositions, conjunctions, determiners/articles, numerals, particles, interjections, measure words, and phrases where supplied by the source.
+
+The grammar page separately explains sentence functions: subject (подлежащее), predicate (сказуемое), object (дополнение), complement, modifier/attribute (определение), and adverbial (обстоятельство). These are sentence roles, not parts of speech.
+
+## Pronunciation / audio
+
+The site uses the browser's built-in Web Speech API (`SpeechSynthesis`) for on-demand word and example playback:
+
+- Chinese uses the `zh-CN` voice where installed.
+- English uses `en-GB`, falling back to an available English voice.
+
+This is generated speech from the learner's device, not pre-recorded studio audio. Available voice, accent, and quality depend on the browser and installed operating-system language packs. HSK dataset audio fields in the current release are empty; separately licensed audio assets are not redistributed.
+
+## Other functionality
+
+- Separate Chinese and English learning areas; switching language resets search and filters.
+- HSK 1–4 level pages and level-specific dictionary filters.
+- Search across word, pronunciation, meaning and traditional form.
+- Part-of-speech and level filters.
+- Word and example pronunciation buttons.
+- Browser-local favourites, learned words, chosen language, and guest profile.
+- Teacher cards: Anush (Chinese) and Sarvinoz (English).
+- Grammar page includes an introduction to sentence structure and sentence roles.
+
+## Important limitations
+
+- No user accounts or cloud synchronisation yet. Progress is stored only in the current browser using localStorage.
+- The HSK dataset's definitions and example translations are in English, not Russian.
+- English CEFR definitions and level tags are not guaranteed error-free; the source dataset explicitly warns about gaps.
+- TTS availability and voice quality vary by device.
+- The site loads the large dictionaries from GitHub Raw; learners need an internet connection when first loading the dictionaries. If GitHub raw access fails, the page shows an error and a retry option.
+
+## Local run
+
+```bash
+npm install
+npm start
+```
+
+Open `http://localhost:10000`.
+
+
+## HSK offline starter vocabulary
+
+The Chinese dictionary includes an embedded starter list for offline preview and learning. When the learner opens the HSK dictionary with internet access, the site loads the full level datasets from the public GitHub Raw files listed above. The embedded list is a fallback, not a replacement for the complete 2,000-word HSK 1–4 dataset.
